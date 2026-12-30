@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricely — Multilingual Creator &amp; E-commerce Profit Calculator</title>
+  <meta name="description" content="Compare net profit and reverse-calculate selling prices across Ko-fi, Gumroad, Polar.sh, Lemon Squeezy, Etsy, PayPal, Stripe, and Shopee in 8 languages.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">P</div>
+      <div>
+        <div class="brand-title">
+          <span>Pricely</span>
+          <span class="badge-ed badge-free" id="edBadge">Free</span>
+        </div>
+        <div class="brand-sub" data-i18n="tagline">Creator &amp; E-commerce Pricing Calculator</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <select id="langSelect" class="lang-select" aria-label="Language"></select>
+      <a class="btn" id="btnCrossLink" href="https://ernst257.github.io/folibill/" target="_blank" rel="noopener" data-i18n="btnCrossLink">Free Invoice Tool</a>
+      <a class="btn btn-upgrade" id="btnUpgradeTop" href="#" target="_blank" rel="noopener" data-i18n="btnUpgrade">Get Pro · $5</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="mode-bar" role="tablist">
+      <button type="button" class="mode-btn active" data-mode="forward" data-i18n="modeForward">Price → Net Profit</button>
+      <button type="button" class="mode-btn" data-mode="reverse" data-i18n="modeReverse">Target Net → Price</button>
+    </div>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpiBestPlatform">Best Platform</div>
+        <div class="kpi-value text-mode" id="kpiBestPlat">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpiBestNet">Highest Net Profit</div>
+        <div class="kpi-value kpi-good" id="kpiBestNet">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpiMonthlyEst">Est. Monthly Profit</div>
+        <div class="kpi-value" id="kpiMonthly">0</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpiAvgMargin">Average Margin</div>
+        <div class="kpi-value" id="kpiAvgMargin">0%</div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="secInputs">Pricing Inputs</h2>
+        </div>
+        <div class="form-stack">
+          <div class="field">
+            <label for="currency" data-i18n="lblCurrency">Currency</label>
+            <select id="currency"></select>
+          </div>
+          <div class="field" id="priceField">
+            <label for="sellPrice" data-i18n="lblSellPrice">Selling Price</label>
+            <input id="sellPrice" type="number" min="0" step="any" value="29">
+          </div>
+          <div class="field" id="targetField" style="display:none;">
+            <label for="targetNet" data-i18n="lblTargetNet">Desired Net Profit</label>
+            <input id="targetNet" type="number" min="0" step="any" value="25">
+          </div>
+          <div class="field">
+            <label for="unitCost" data-i18n="lblUnitCost">Cost / COGS</label>
+            <input id="unitCost" type="number" min="0" step="any" value="2">
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="adCost" data-i18n="lblAdCost">Ad / Affiliate (%)</label>
+              <input id="adCost" type="number" min="0" max="90" step="any" value="0">
+            </div>
+            <div class="field">
+              <label for="fxFee" data-i18n="lblFxFee">FX / Payout (%)</label>
+              <input id="fxFee" type="number" min="0" max="30" step="any" value="1.5">
+            </div>
+          </div>
+          <div class="field">
+            <label for="monthlyUnits" data-i18n="lblMonthlyUnits">Expected Sales / Month</label>
+            <input id="monthlyUnits" type="number" min="1" step="1" value="50">
+          </div>
+          <div class="divider"></div>
+          <div class="field">
+            <label for="customName" data-i18n="lblCustomName">Custom Platform</label>
+            <input id="customName" type="text" value="My Direct Site">
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="customPct" data-i18n="lblCustomPct">Fee (%)</label>
+              <input id="customPct" type="number" min="0" max="90" step="0.1" value="3.5">
+            </div>
+            <div class="field">
+              <label for="customFixed" data-i18n="lblCustomFixed">Fixed Fee</label>
+              <input id="customFixed" type="number" min="0" step="any" value="0.3">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" data-i18n="secCompare">Platform Comparison</h2>
+        </div>
+        <div class="table-scroll">
+          <table class="comp">
+            <thead>
+              <tr>
+                <th data-i18n="colPlatform">Platform</th>
+                <th class="num" data-i18n="colPrice">Price</th>
+                <th class="num" data-i18n="colFees">Fees</th>
+                <th class="num" data-i18n="colNet">Net Profit</th>
+                <th class="num" data-i18n="colMargin">Margin</th>
+                <th class="num" data-i18n="colMonthly">Monthly Est.</th>
+              </tr>
+            </thead>
+            <tbody id="compBody"></tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong data-i18n="secNotes">Fee Assumptions</strong>:
+          <span data-i18n="notesBody"></span>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          <span data-i18n="secBatch">Multi-Product Batch Sheet</span>
+          <span class="pro-tag" id="batchProTag">PRO</span>
+        </h2>
+        <div id="batchActions" style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-sm" id="btnAddSku" data-i18n="btnAddSku">+ Add Product</button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnExportCsv" data-i18n="btnExportCsv">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="batch-locked" id="batchLocked">
+        <div>
+          <h4 data-i18n="proLockedTitle">Unlock Batch Mode &amp; Excel CSV Export</h4>
+          <p data-i18n="proLockedDesc"></p>
+        </div>
+        <a class="btn btn-upgrade" id="btnUpgradeBatch" href="#" target="_blank" rel="noopener" data-i18n="btnUpgrade">Get Pro · $5</a>
+      </div>
+
+      <div id="batchContent" class="table-scroll" style="display:none;">
+        <table class="comp">
+          <thead>
+            <tr>
+              <th data-i18n="colProduct">Product Name</th>
+              <th class="num" data-i18n="lblSellPrice">Selling Price</th>
+              <th class="num" data-i18n="lblUnitCost">Cost</th>
+              <th data-i18n="colBestPlat">Best Platform</th>
+              <th class="num" data-i18n="colNet">Net Profit</th>
+              <th class="num" data-i18n="colMargin">Margin</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="batchBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer data-i18n="footerNote">100% local calculation · Zero tracking · Made by Folibill</footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
